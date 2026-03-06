@@ -33,6 +33,13 @@ function EditUser() {
 
                     <input
                         className="form-control mb-3"
+                        value={user.image || ''}
+                        onChange={(e) => setUser({ ...user, image: e.target.value })}
+                        placeholder="Image URL"
+                    />
+
+                    <input
+                        className="form-control mb-3"
                         value={user.name}
                         onChange={(e) => setUser({ ...user, name: e.target.value })}
                     />

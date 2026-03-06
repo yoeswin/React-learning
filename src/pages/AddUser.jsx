@@ -1,27 +1,28 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { useDispatch } from "react-redux";
 import { addUser } from "../features/userSlice";
 import { useNavigate } from "react-router-dom";
 
 function AddUser() {
 
-    const [user, setUser] = useState({
-        name: "",
-        email: "",
-        mobile: ""
-    });
+    const nameRef = useRef();
+    const emailRef = useRef();
+    const mobileRef = useRef();
+    const imageRef = useRef();
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log(user);
-
-        dispatch(addUser({
-            ...user,
+        const user = {
+            name: nameRef.current.value,
+            email: emailRef.current.value,
+            mobile: mobileRef.current.value,
+            image: imageRef.current.value,
             id: Date.now()
-        }))
+        };
+        dispatch(addUser(user));
 
         navigate("/");
     }
@@ -36,22 +37,28 @@ function AddUser() {
 
                     <input
                         className="form-control mb-3"
+                        placeholder="Image URL"
+                        ref={imageRef}
+                    />
+
+                    <input
+                        className="form-control mb-3"
                         placeholder="Name"
-                        onChange={(e) => setUser({ ...user, name: e.target.value })}
+                        ref={nameRef}
                         required
                     />
 
                     <input
                         className="form-control mb-3"
                         placeholder="Email"
-                        onChange={(e) => setUser({ ...user, email: e.target.value })}
+                        ref={emailRef}
                         required
                     />
 
                     <input
                         className="form-control mb-3"
                         placeholder="Mobile"
-                        onChange={(e) => setUser({ ...user, mobile: e.target.value })}
+                        ref={mobileRef}
                         required
                     />
 

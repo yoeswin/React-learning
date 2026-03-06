@@ -15,6 +15,7 @@ function UserList() {
 
                 <thead>
                     <tr>
+                        <th>Image</th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Mobile</th>
@@ -26,7 +27,8 @@ function UserList() {
 
                     {users.map(user => (
                         <tr key={user.id}>
-                            <td>{user.name}</td>
+                            <td><img src={user.image} alt={user.name} style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '50%' }} /></td>
+                            <td><Link to={`/profile/${user.id}`}>{user.name}</Link></td>
                             <td>{user.email}</td>
                             <td>{user.mobile}</td>
 

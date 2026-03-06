@@ -3,6 +3,7 @@ import AddUser from "./pages/AddUser";
 import UserList from "./pages/UserList";
 import EditUser from "./pages/EditUser";
 import Navbar from "./Navbar";
+import Profile from "./pages/Profile";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/" element={<UserList />} />
         <Route path="/users" element={<AddUser />} />
         <Route path="/edit/:id" element={<EditUser />} />
+        <Route path="/profile/:id" element={<Profile />} />
       </Routes>
     </BrowserRouter>
   );

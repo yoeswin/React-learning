@@ -22,12 +22,12 @@ function Navbar() {
                     <ul className="navbar-nav ms-auto me-5">
                         <li className="nav-item">
                             <Link className="nav-link" to="/">
-                                Add User
+                                User List
                             </Link>
                         </li>
                         <li className="nav-item">
                             <Link className="nav-link" to="/users">
-                                User List
+                                Add User
                             </Link>
                         </li>
                     </ul>
