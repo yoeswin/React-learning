@@ -8,3 +8,14 @@
 .btn {
     font-size: 0.9rem;
 }
+
+.drag-handle {
+    cursor: grab;
+    margin-right: 10px;
+    color: #adb5bd;
+    touch-action: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}

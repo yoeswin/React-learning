@@ -32,10 +32,15 @@ const userSlice = createSlice({
             state.users = state.users.filter(user => user.id !== action.payload.id);
             localStorage.setItem("users", JSON.stringify(state.users));
 
+        },
+
+        setUsers: (state, action) => {
+            state.users = action.payload;
+            localStorage.setItem("users", JSON.stringify(state.users));
         }
 
     }
 });
 
-export const { addUser, updateUser, deleteUser } = userSlice.actions;
+export const { addUser, updateUser, deleteUser, setUsers } = userSlice.actions;
 export default userSlice.reducer;
